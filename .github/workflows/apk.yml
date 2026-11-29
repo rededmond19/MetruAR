@@ -1,0 +1,44 @@
+name: APK
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: apk
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build APK
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          export VERSION_CODE=$(git rev-list --count HEAD)
+          export VERSION_NAME="1.$VERSION_CODE"
+          echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
+          bash android/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ColoniaDacica-apk
+          path: android/build/ColoniaDacica.apk
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk --yes --cleanup-tag || true
+          gh release create apk android/build/ColoniaDacica.apk \
+            --target "$GITHUB_SHA" --latest \
+            --title "Colonia Dacica APK $VERSION_NAME" \
+            --notes "Instalează o singură dată. Conținutul jocului se actualizează singur la fiecare pornire, din folderul game/ al acestui depozit."
