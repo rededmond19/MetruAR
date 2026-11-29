@@ -382,3 +382,9 @@ function houseMdl(M){for(const k in M){const d=M[k],mat=M3[k]||M3.plaster;const 
 B3.house=b=>{
   const L=T3,v=b.id%3,lv=b.lvl,empty=b.pop<=0&&lv===0;
   if(!empty&&HOUSEG&&lv>=1&&lv<=3&&HOUSEG['h'+lv+'_'+v]){houseMdl(HOUSEG['h'+lv+'_'+v]);if(lv===1){woodpile(8.6,3.2,4);cyl3(.22,.18,.5,1.6,0,9.1,M3.pot,10)}else if(lv===2){const g=new THREE.LatheGeometry([[0,0],[.18,.25],[.32,.7],[.3,1.1],[.12,1.35],[.1,1.6]].map(a=>new THREE.Vector2(a[0],a[1])),10);g.translate(9.1,0,8.2);m3(g,M3.pot)}return}""")
+
+# ---- iarnă: zăpadă petic cu petic, fără alb ars; drumurile rămân vizibile
+rep("{float sn=uSnow*smoothstep(.25,.62,dt2*.6+dt*.55);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.89,.93),sn);}",
+    "{float big=texture2D(detMap,vTW.xz*.0031).r*texture2D(detMap,vTW.xz*.0127+.37).g*4.;float sn=uSnow*clamp(.42+.5*smoothstep(.55,1.5,big)+.22*(dt2-.5),0.,1.)*mix(.75,1.,smoothstep(.3,.6,dt));vec3 sc=vec3(.47,.5,.56)*mix(.82,1.1,dt3);diffuseColor.rgb=mix(diffuseColor.rgb*mix(1.,.7,uSnow),sc,sn);}")
+rep("diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.9,.94),sk*.92);}')};\n  m.customProgramCacheKey=()=>'rs4|'",
+    "sk*=mix(.22,1.,smoothstep(.25,1.8,vGY));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.56,.59,.64),sk*.85);}')};\n  m.customProgramCacheKey=()=>'rs5|'")
